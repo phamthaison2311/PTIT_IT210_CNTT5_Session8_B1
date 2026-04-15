@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+    <p style="color: red" th:if="${error}" th:text="${error}"></p>
+    <form th:action="@{/shipping/add}" method="post" th:object="${shipping}">
+        <label for="name">Receiver Name:</label>
+        <input type="text" id="name" placeholder="Name" th:field="*{receiverName}">
+        <p style="color: red" th:if="${#fields.hasErrors('receiverName')}" th:errors="*{receiverName}"></p>
+        <br>
+        <label for="address">Phone:</label>
+        <input type="text" id="address" placeholder="Email" th:field="*{detailAddress}">
+        <p style="color: red" th:if="${#fields.hasErrors('detailAddress')}" th:errors="*{detailAddress}"></p>
+        <br>
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
